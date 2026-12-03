@@ -1,0 +1,65 @@
+/* Contact lab variants B–D. Variant A is the production Contact (Contact.css). */
+
+.ctb a, .ctc a, .ctd a { color: inherit; text-decoration: none; }
+
+.ct-socials { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 3.5rem; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+.ct-socials a { display: inline-flex; align-items: center; gap: .4rem; opacity: .7; transition: opacity .3s, color .3s; }
+.ct-socials a:hover { opacity: 1; color: var(--accent); }
+
+/* ── B · Giant mail ──────────────────────────────────────────────────────── */
+.ctb h2 { font-size: clamp(3rem, 10vw, 9.5rem); font-weight: 700; line-height: .96; letter-spacing: -.06em; }
+.ctb-mail { display: inline-flex; align-items: center; gap: .5rem; margin-top: 3rem; padding-bottom: .4rem; font-size: clamp(1.3rem, 3.6vw, 3.25rem); font-weight: 500; letter-spacing: -.03em; background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 2px no-repeat; transition: background-size .6s cubic-bezier(.2, 0, .1, 1), color .3s; }
+.ctb-mail:hover { background-size: 100% 2px; color: var(--accent); }
+.ctb-mail svg { transition: transform .5s cubic-bezier(.2, 0, .1, 1); }
+.ctb-mail:hover svg { transform: translate(6px, -6px); }
+
+/* ── C · Orange belt ─────────────────────────────────────────────────────── */
+.ctc { background: var(--accent); color: var(--on-accent); padding-inline: 0; overflow: hidden; }
+.ctc-inner { width: 100%; }
+.ctc .lx-wrap { padding-inline: 3rem; }
+.ctc .lx-label { color: var(--on-accent); }
+.ctc .lx-marquee span { font-size: clamp(4.5rem, 17vw, 16rem); font-weight: 800; line-height: 1; letter-spacing: -.055em; }
+.ctc-row { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; margin-top: 3rem; }
+.ctc-row p { max-width: 30ch; font-size: clamp(1.2rem, 2vw, 1.75rem); font-weight: 500; line-height: 1.4; }
+.ctc-button { display: grid; place-items: center; align-content: center; gap: .3rem; width: clamp(150px, 16vw, 210px); aspect-ratio: 1; border-radius: 50%; background: var(--on-accent); font-size: 1.15rem; font-weight: 600; transition: transform .5s cubic-bezier(.2, 0, .1, 1), background .3s; }
+.ctc .ctc-button { color: var(--accent); }
+.ctc-button svg { font-size: 1.6rem; }
+.ctc-button:hover { transform: scale(1.1) rotate(-6deg); background: var(--bg); }
+.ctc .ctc-button:hover { color: var(--ink); }
+.ctc .ct-socials a:hover { color: var(--bg); }
+
+/* ── D · Link list ───────────────────────────────────────────────────────── */
+.ctd .lx-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.ctd h2 { font-size: clamp(2.3rem, 5vw, 4.75rem); font-weight: 600; line-height: 1; letter-spacing: -.055em; }
+.ctd h2 + p { max-width: 36ch; margin-top: 2rem; font-size: 1.15rem; line-height: 1.6; color: var(--muted); }
+.ctd ul { list-style: none; border-bottom: 1px solid var(--ink); }
+.ctd li { border-top: 1px solid var(--ink); }
+.ctd li a { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: 1.35rem 0; transition: padding .45s cubic-bezier(.2, 0, .1, 1), color .3s; }
+.ctd li span { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.ctd li b { font-size: clamp(1.15rem, 2vw, 1.75rem); font-weight: 600; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.ctd li svg { font-size: 1.5rem; transition: transform .45s cubic-bezier(.2, 0, .1, 1); }
+.ctd li a:hover { padding-left: 1rem; color: var(--accent); }
+.ctd li a:hover svg { transform: translate(5px, -5px); }
+
+@media (max-width: 900px) {
+  .ctc { padding-inline: 0; }
+  .ctc .lx-wrap { padding-inline: 1.25rem; }
+  .ctd .lx-wrap { grid-template-columns: 1fr; }
+  .ctd li a { grid-template-columns: 4.5rem minmax(0, 1fr) auto; }
+}
+
+/* ── F · Studio ────────────────────────────────────────────────────────────── */
+.cts { display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; text-align: center; }
+.cts .lx-wrap { margin-block: auto; }
+.cts a { color: inherit; text-decoration: none; }
+.cts h2 { margin: 20px 0 30px; font-size: clamp(3.75rem, 12vw, 11.25rem); font-weight: 500; line-height: .95; }
+.cts p { margin-bottom: 44px; color: var(--muted); }
+.cts-mail { display: inline-block; padding-bottom: 4px; border-bottom: 1px solid var(--ink); font-size: clamp(1.1rem, 2.6vw, 2rem); font-weight: 500; transition: color .3s, border-color .3s; }
+.cts-mail:hover { color: var(--accent); border-color: var(--accent); }
+.cts-row { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 3vw, 40px); margin-top: 40px; }
+.cts-row :is(a, button) { padding: 0; border: 0; background: none; color: var(--muted); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: color .25s; }
+.cts-row :is(a, button):hover { color: var(--accent); }
+.cts-row :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.cts-mark { position: relative; margin-top: clamp(3rem, 8vh, 6rem); font-size: clamp(52px, 10.4vw, 154px); font-weight: 500; line-height: .92; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; user-select: none; }
+.cts-mark span { position: absolute; inset: 0; color: transparent; -webkit-text-stroke: 1.5px var(--accent); filter: drop-shadow(0 0 16px var(--accent)); opacity: 0; transition: opacity .45s; pointer-events: none; -webkit-mask-image: radial-gradient(230px 230px at var(--gx, -400px) var(--gy, -400px), #000, transparent 70%); mask-image: radial-gradient(230px 230px at var(--gx, -400px) var(--gy, -400px), #000, transparent 70%); }
+.cts-mark:hover span { opacity: 1; }

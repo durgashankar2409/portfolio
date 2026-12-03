@@ -15,6 +15,8 @@ import MouseFollower from './components/MouseFollower';
 import LiveClock from './components/LiveClock';
 
 const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
+// Design lab (/lab) — dev server only, never in the production bundle
+const Lab = import.meta.env.DEV ? lazy(() => import('./lab/Lab')) : null;
 
 function HomePage() {
   // Native browser scrolling — no Locomotive Scroll. Smooth-scroll for anchor
@@ -35,7 +37,7 @@ function HomePage() {
 }
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(!window.location.pathname.startsWith('/lab'));
 
   const handleLoadingComplete = () => {
     setIsLoading(false);
@@ -50,6 +52,7 @@ function App() {
         <div style={{ visibility: isLoading ? 'hidden' : 'visible' }}>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            {Lab && <Route path="/lab" element={<Suspense fallback={<div />}><Lab /></Suspense>} />}
             <Route path="/project/:id" element={<Suspense fallback={<div />}><ProjectDetail /></Suspense>} />
           </Routes>
         </div>

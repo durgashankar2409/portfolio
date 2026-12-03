@@ -1,0 +1,44 @@
+/* Experience lab variants B–D. Variant A is the production Experience (Experience.css). */
+
+.exb ol, .exc ol, .exd ol { list-style: none; }
+
+/* ── B · Ember rail ──────────────────────────────────────────────────────── */
+.exb-rail { position: relative; padding-left: 3.5rem; }
+/* track + the orange fill that draws down with scroll */
+.exb-rail::before, .exb-rail > i { content: ''; position: absolute; left: 7px; top: .5rem; bottom: 0; width: 2px; background: var(--line); }
+.exb-rail > i { background: var(--accent); transform-origin: top; }
+.exb li { position: relative; padding-bottom: 5rem; }
+.exb li:last-child { padding-bottom: 1rem; }
+.exb b { position: absolute; left: -3.5rem; top: .35rem; width: 16px; height: 16px; border-radius: 50%; }
+.exb li > span { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.exb h3 { margin: .9rem 0 .5rem; font-size: clamp(2rem, 4.8vw, 4.5rem); font-weight: 600; line-height: 1.02; letter-spacing: -.045em; }
+.exb p { max-width: 62ch; font-size: 1.05rem; line-height: 1.65; color: var(--muted); }
+.exb .exb-place { margin-bottom: .9rem; font-size: 1.15rem; font-weight: 500; color: var(--ink); }
+
+/* ── C · Big years ───────────────────────────────────────────────────────── */
+/* outline = double-width stroke with a page-coloured fill painted over it; a plain
+   stroke on transparent text also draws the glyphs' overlapping inner contours.
+   Keep letter-spacing loose enough that digits never overlap (it leaves seams). */
+.exc li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; padding: 2.5rem 0; border-top: 1px solid var(--ink); }
+.exc strong { font-size: clamp(5rem, 17vw, 15rem); font-weight: 800; line-height: .85; letter-spacing: -.01em; color: var(--bg); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; transition: color .5s, -webkit-text-stroke-color .5s; }
+.exc li:hover strong { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
+.exc li span { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.exc h3 { margin: .8rem 0 .4rem; font-size: clamp(1.7rem, 3vw, 2.8rem); font-weight: 600; line-height: 1.05; letter-spacing: -.04em; }
+.exc p { font-size: 1.02rem; line-height: 1.65; color: var(--muted); }
+.exc .exc-place { margin-bottom: .8rem; font-weight: 600; color: var(--ink); }
+
+/* ── D · Three columns ───────────────────────────────────────────────────── */
+.exd ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+.exd li { padding-top: 1.5rem; border-top: 2px solid var(--ink); transition: border-color .4s; }
+.exd li:hover { border-color: var(--accent); }
+.exd li > span { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.exd h3 { margin: 1.25rem 0 .6rem; font-size: clamp(1.8rem, 3.1vw, 3rem); font-weight: 600; line-height: 1.04; letter-spacing: -.045em; }
+.exd p { font-size: 1rem; line-height: 1.65; color: var(--muted); }
+.exd .exd-place { margin-bottom: 1rem; font-weight: 600; color: var(--ink); }
+
+@media (max-width: 900px) {
+  .exb-rail { padding-left: 2.5rem; }
+  .exb b { left: -2.5rem; }
+  .exc li { grid-template-columns: 1fr; gap: 1.25rem; }
+  .exd ol { grid-template-columns: 1fr; }
+}

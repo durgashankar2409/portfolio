@@ -1,0 +1,40 @@
+/* Skills lab variants B–D. Variant A is the production Skills (Skills.css). */
+
+/* ── B · Stack index ─────────────────────────────────────────────────────── */
+.skb ul { list-style: none; border-bottom: 1px solid var(--ink); }
+.skb li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: 1.5rem; padding: 1.4rem 0; border-top: 1px solid var(--ink); transition: padding .45s cubic-bezier(.2, 0, .1, 1), color .3s; }
+.skb li span { font-size: .7rem; letter-spacing: .1em; color: var(--accent); }
+.skb h3 { font-size: clamp(2rem, 4.8vw, 4.5rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; }
+.skb p { font-size: clamp(.95rem, 1.25vw, 1.15rem); line-height: 1.6; color: var(--muted); }
+.skb li:hover { padding-left: 1.5rem; color: var(--accent); }
+
+/* ── C · Headline skills ─────────────────────────────────────────────────── */
+/* no cards: number | big title | line + tools, straight on the page */
+.skc ul { list-style: none; }
+.skc li { display: grid; grid-template-columns: 3.5rem minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; column-gap: 2rem; padding: clamp(2.5rem, 6vw, 5rem) 0; border-top: 1px solid var(--line); }
+.skc li:first-child { border-top: 0; padding-top: 0; }
+.skc li > span { grid-row: 1 / 3; align-self: start; padding-top: 1.1rem; font-size: .72rem; letter-spacing: .14em; color: var(--accent); }
+.skc h3 { grid-row: 1 / 3; font-size: clamp(2.2rem, 5.6vw, 5.4rem); font-weight: 600; line-height: .98; letter-spacing: -.055em; transition: color .4s; }
+.skc li:hover h3 { color: var(--accent); }
+.skc p { font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.6; color: var(--muted); }
+.skc li > div { margin-top: 1rem; font-size: .75rem; line-height: 1.8; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+
+/* ── D · Giant ticker ────────────────────────────────────────────────────── */
+.skd { padding-inline: 0; overflow: hidden; }
+.skd .lx-wrap { padding-inline: 3rem; }
+.skd-belts { display: flex; flex-direction: column; gap: .5rem; }
+.skd .lx-marquee span { font-size: clamp(3rem, 9vw, 8.5rem); font-weight: 800; line-height: 1.08; letter-spacing: -.045em; color: var(--bg); -webkit-text-stroke: 3px var(--muted); paint-order: stroke fill; transition: color .4s, -webkit-text-stroke-color .4s; }
+.skd-belts > div:nth-child(2) .lx-marquee span { color: var(--ink); -webkit-text-stroke: 0; }
+.skd .lx-marquee:hover > div { animation-play-state: paused; }
+.skd .lx-marquee:hover span { color: var(--accent); -webkit-text-stroke-color: transparent; }
+.skd-count { margin-top: 3rem; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .skb li { grid-template-columns: 2rem 1fr; }
+  .skb p { grid-column: 2; }
+  .skc li { grid-template-columns: 2rem 1fr; }
+  .skc h3 { grid-row: auto; margin-bottom: 1.25rem; }
+  .skc p, .skc li > div { grid-column: 2; }
+  .skd { padding-inline: 0; }
+  .skd .lx-wrap { padding-inline: 1.25rem; }
+}

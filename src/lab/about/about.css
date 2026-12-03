@@ -1,0 +1,54 @@
+/* About lab variants B–E. Variant A is the production About (About.css). */
+
+/* ── shared ──────────────────────────────────────────────────────────────── */
+.ab-builds { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.ab-builds li { padding-top: 1rem; border-top: 1px solid currentColor; }
+.ab-builds span { font-size: .68rem; letter-spacing: .1em; color: var(--accent); }
+.ab-builds h3 { margin: .6rem 0 .35rem; font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; }
+.ab-builds p { font-size: .95rem; line-height: 1.5; color: var(--muted); }
+.lx-dark .ab-builds li { border-color: var(--line); }
+.lx-dark .ab-builds p { color: var(--muted); }
+
+.ab-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-top: 2.5rem; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ab-tools span { margin-right: .4rem; }
+.ab-tools b { padding: .5rem .9rem; border: 1px solid var(--line); border-radius: 99px; font-weight: 500; color: var(--ink); }
+.lx-dark .ab-tools { color: var(--muted); }
+.lx-dark .ab-tools b { border-color: var(--line); color: var(--ink); }
+
+/* ── B · Word reveal ─────────────────────────────────────────────────────── */
+.abb h2 { max-width: 20ch; font-size: clamp(2.2rem, 5.4vw, 5rem); font-weight: 600; line-height: 1.06; letter-spacing: -.045em; }
+.abb-body { max-width: 52ch; margin-top: 1.75rem; font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.6; color: var(--muted); }
+
+/* ── C · Scroll ink ──────────────────────────────────────────────────────── */
+.abc { display: block; height: 280vh; padding: 0; }
+.abc-pin { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; padding: 96px 3rem 2.5rem; }
+.abc p { font-size: clamp(1.8rem, 4.3vw, 4.1rem); font-weight: 600; line-height: 1.16; letter-spacing: -.035em; }
+.abc-hint { display: block; margin-top: 2.5rem; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+/* ── D · Split intro ─────────────────────────────────────────────────────── */
+.abd .lx-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.abd h2 { font-size: clamp(2.6rem, 6.2vw, 6rem); font-weight: 700; line-height: .95; letter-spacing: -.055em; }
+.abd h2 .lx-word { display: block; }
+.abd-role { margin-top: 1.75rem; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.abd-body { font-size: clamp(1.15rem, 1.75vw, 1.55rem); line-height: 1.5; color: var(--ink); }
+.abd .ab-builds { grid-template-columns: 1fr 1fr; margin-top: 2.5rem; }
+
+/* ── E · Role rotator ────────────────────────────────────────────────────── */
+.abe-name { margin-bottom: 1.25rem; font-size: clamp(1.05rem, 1.6vw, 1.4rem); font-weight: 500; color: var(--muted); }
+.abe h2 { font-size: clamp(2.6rem, 7.6vw, 7rem); font-weight: 700; line-height: 1.04; letter-spacing: -.05em; }
+.abe h2 > span { display: block; }
+.abe-slot { height: 1.16em; overflow: hidden; color: var(--accent); }
+.abe-slot > span { display: block; white-space: nowrap; }
+
+/* ── small screens ───────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .abc-pin { padding-inline: 1.25rem; }
+  .abc { padding: 0; }
+  .ab-builds { grid-template-columns: 1fr 1fr; }
+  .abd .lx-wrap { grid-template-columns: 1fr; }
+}
+
+/* ── Studio ────────────────────────────────────────────────────────────────── */
+.abs h2 { max-width: 16ch; margin-bottom: 38px; font-size: clamp(2.4rem, 6.6vw, 6.25rem); font-weight: 700; line-height: 1.02; }
+.abs-p { max-width: 44ch; font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 500; line-height: 1.5; }
+.abs .st-cols { margin-top: clamp(48px, 7vw, 90px); }

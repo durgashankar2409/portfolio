@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import WaveLines from './WaveLines';
 import './Experience.css';
 
-const milestones = [
+export const milestones = [
   {
     period: 'Jun 2025 — Present',
     title: 'React Native Developer',
